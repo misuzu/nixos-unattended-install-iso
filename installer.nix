@@ -82,7 +82,7 @@ in
     (modulesPath + "/profiles/all-hardware.nix")
   ];
 
-  boot.kernelParams = [ "systemd.unit=getty.target" ];
+  boot.kernelParams = [ "quiet" "systemd.unit=getty.target" ];
   boot.supportedFilesystems.zfs = true;
 
   networking.hostId = "67faa5a0";

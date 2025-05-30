@@ -4,12 +4,15 @@
   inputs.disko.url = "github:nix-community/disko/master";
   inputs.disko.inputs.nixpkgs.follows = "nixpkgs";
 
+  inputs.eyd.url = "github:misuzu/eyd";
+
   outputs = inputs: {
     nixosConfigurations = {
       nixos = inputs.nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
           inputs.disko.nixosModules.disko
+          inputs.eyd.nixosModules.default
           ./configuration.nix
           # ./disko-config.nix
           ./encrypted-impermanence.nix

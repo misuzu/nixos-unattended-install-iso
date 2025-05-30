@@ -52,10 +52,10 @@ in
             type = "zfs_fs";
             options.mountpoint = "none";
           };
-          "safe/persist" = {
+          "safe/root" = {
             type = "zfs_fs";
             options.mountpoint = "legacy";
-            mountpoint = "/persist";
+            mountpoint = "/";
           };
           "local" = {
             type = "zfs_fs";
@@ -66,12 +66,6 @@ in
             type = "zfs_fs";
             options.mountpoint = "none";
             options.refreservation = "2G";
-          };
-          "local/root" = {
-            type = "zfs_fs";
-            options.mountpoint = "legacy";
-            mountpoint = "/";
-            postCreateHook = "zfs snapshot ${zpoolName}/local/root@blank";
           };
           "local/nix" = {
             type = "zfs_fs";
@@ -90,36 +84,21 @@ in
   };
 
   boot.initrd.clevis.enable = true;
-  boot.initrd.clevis.devices."${zpoolName}".secretFile = "/persist/etc/initrd/clevis/${zpoolName}.jwe";
-
-  boot.initrd.systemd.services.initrd-rollback-root = {
-    after = [ "zfs-import-${zpoolName}.service" ];
-    before = [ "sysroot.mount" ];
-    wantedBy = [ "initrd.target" ];
-    description = "Rollback root filesystem to a pristine state on boot";
-    serviceConfig = {
-      Type = "oneshot";
-      ExecStart = "${config.boot.zfs.package}/sbin/zfs rollback -r ${zpoolName}/local/root@blank";
-    };
-    unitConfig.DefaultDependencies = "no";
-  };
+  boot.initrd.clevis.devices."${zpoolName}".secretFile = "/etc/initrd/clevis/${zpoolName}.jwe";
 
   boot.tmp.cleanOnBoot = true;
 
-  fileSystems."/var/lib/nixos" = {
-    device = "/persist/var/lib/nixos";
-    options = [ "bind" "noauto" "x-systemd.automount" ];
-  };
-
-  fileSystems."/var/lib/systemd" = {
-    device = "/persist/var/lib/systemd";
-    options = [ "bind" "noauto" "x-systemd.automount" ];
-  };
-
-  services.openssh.hostKeys = lib.mkForce [
-    {
-      path = "/persist/etc/ssh/ssh_host_ed25519_key";
-      type = "ed25519";
-    }
+  boot.initrd.systemd.enable = true;
+  boot.initrd.eyd.enable = true;
+  boot.initrd.eyd.keep = [
+    "/etc/initrd/clevis"
+    "/etc/ssh/ssh_host_ed25519_key"
+    "/etc/ssh/ssh_host_ed25519_key.pub"
+    "/etc/ssh/ssh_host_rsa_key"
+    "/etc/ssh/ssh_host_rsa_key.pub"
+    "/home"
+    "/root"
+    "/var/log"
   ];
+  boot.initrd.eyd.retain = 3;
 }
