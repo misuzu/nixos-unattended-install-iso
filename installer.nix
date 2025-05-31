@@ -60,6 +60,7 @@ let
               # hack for a progress bar
         # https://nix.dev/manual/nix/2.18/command-ref/nix-build#opt-log-format
         (pkgs.writeShellScriptBin "nix-env" ''
+          export LD_PRELOAD="${pkgs.libeatmydata}/lib/libeatmydata.so"
           exec ${lib.getExe' config.nix.package "nix-env"} --log-format bar "$@"
         '')
       ]}:$PATH
