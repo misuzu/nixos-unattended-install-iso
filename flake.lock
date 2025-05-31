@@ -23,11 +23,11 @@
     },
     "eyd": {
       "locked": {
-        "lastModified": 1748631448,
-        "narHash": "sha256-RNUJfmGqY3+ptSzHwVPaR2CUSWaVOkRv4/Nac8ejYJw=",
+        "lastModified": 1748716705,
+        "narHash": "sha256-TSTJILHk+z07ALXxrqO/lWiqlb5c/VzXxMOemTJcIQc=",
         "owner": "misuzu",
         "repo": "eyd",
-        "rev": "c345709cbac8e089931154b8735da9e9c30be093",
+        "rev": "b79cbd4ad6aab11520a7f3786f17800a28e5ef33",
         "type": "github"
       },
       "original": {
