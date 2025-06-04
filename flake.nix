@@ -14,8 +14,10 @@
           inputs.disko.nixosModules.disko
           inputs.eyd.nixosModules.default
           ./configuration.nix
-          # ./disko-config.nix
-          ./encrypted-impermanence.nix
+          ./eyd.nix
+
+          # ./disko-config-simple.nix
+          ./disko-config-zfs-encrypted.nix
         ];
       };
       installer = inputs.nixpkgs.lib.nixosSystem {
