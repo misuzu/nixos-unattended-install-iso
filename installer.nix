@@ -85,6 +85,7 @@ in
 
   boot.kernelParams = [ "quiet" "systemd.unit=getty.target" ];
   boot.supportedFilesystems.zfs = true;
+  boot.initrd.systemd.enable = true;
 
   networking.hostId = "67faa5a0";
 
