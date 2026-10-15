@@ -33,7 +33,7 @@
     packages.x86_64-linux.default =
       let
         pkgs = inputs.nixpkgs.legacyPackages.x86_64-linux;
-        OVMF = (pkgs.OVMF.override { secureBoot = true; }).fd;
+        OVMF = pkgs.OVMFFull.fd;
       in
       pkgs.writeShellApplication {
         name = "installer-test";
