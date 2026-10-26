@@ -85,11 +85,10 @@ in
 
   boot.kernelParams = [ "quiet" "systemd.unit=getty.target" ];
   boot.supportedFilesystems.zfs = true;
-  boot.initrd.systemd.enable = true;
 
   networking.hostId = "67faa5a0";
 
-  isoImage.isoName = "${config.isoImage.isoBaseName}-${config.system.nixos.label}-${pkgs.stdenv.hostPlatform.system}.iso";
+  image.fileName = "${config.image.baseName}-${config.system.nixos.label}-${pkgs.stdenv.hostPlatform.system}.iso";
   isoImage.makeEfiBootable = true;
   isoImage.makeUsbBootable = true;
   isoImage.squashfsCompression = "zstd -Xcompression-level 15"; # xz takes forever

@@ -13,8 +13,6 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  boot.initrd.systemd.enable = true;
-
   networking.hostName = "nixos"; # Define your hostname.
   networking.hostId = "c939dc2e"; # cut -c-8 </proc/sys/kernel/random/uuid
   networking.useNetworkd = true;
