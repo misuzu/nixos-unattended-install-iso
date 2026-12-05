@@ -21,21 +21,6 @@
         "type": "github"
       }
     },
-    "eyd": {
-      "locked": {
-        "lastModified": 1795617063,
-        "narHash": "sha256-Fp4sbUNHZ+8Zo6MQsFe562Ad0gdT3xAnFOJ5tFXAOis=",
-        "owner": "misuzu",
-        "repo": "eyd",
-        "rev": "5d84b9a1b03ea73680486e838286391604c46069",
-        "type": "github"
-      },
-      "original": {
-        "owner": "misuzu",
-        "repo": "eyd",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796087880,
@@ -55,7 +40,6 @@
     "root": {
       "inputs": {
         "disko": "disko",
-        "eyd": "eyd",
         "nixpkgs": "nixpkgs"
       }
     }

@@ -57,7 +57,7 @@ let
       echo "Installing the system..."
 
       export PATH=${lib.makeBinPath [
-              # hack for a progress bar
+        # hack for a progress bar
         # https://nix.dev/manual/nix/2.18/command-ref/nix-build#opt-log-format
         (pkgs.writeShellScriptBin "nix-env" ''
           export LD_PRELOAD="${pkgs.libeatmydata}/lib/libeatmydata.so"

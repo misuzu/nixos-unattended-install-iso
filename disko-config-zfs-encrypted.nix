@@ -4,6 +4,7 @@ in
 {
   boot.initrd.clevis.enable = true;
   boot.initrd.clevis.devices."${zpoolName}".secretFile = "/etc/initrd/clevis/${zpoolName}.jwe";
+  boot.zfs.forceImportRoot = true;
 
   disko.devices = {
     disk = {
@@ -45,7 +46,6 @@ in
           acltype = "posixacl";
           xattr = "sa";
           atime = "off";
-          compression = "off";
           encryption = "on";
           keyformat = "passphrase";
         };
